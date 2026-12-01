@@ -4,11 +4,7 @@ This file provides guidance to coding agents when working with code.
 
 ## Core Philosophy
 
-1. **Agent-First**: Delegate to specialized agents for complex work
-2. **Parallel Execution**: Run independent agents and tool calls in parallel when possible
-3. **Plan Before Execute**: Make an explicit plan for complex operations
-4. **Test-Driven**: Write tests before implementation
-5. **Security-First**: Never compromise on security
+Keep codebase simple and clean.
 
 ## Subagents
 
@@ -39,8 +35,14 @@ Use subagents only when it is desirable to use a new context:
 
 ### Code Style
 
-- Prefer immutability - make effort not to mutate objects or arrays
-- Prefer symmetricity - the more similar the logic, the more similar the text should be
+- Prefer immutability: make effort not to mutate objects or arrays
+- Prefer symmetricity: the more similar the logic, the more similar the text should be
 - Prioritize consistency and semantics
-- Many small files over few large files
-- 200-400 lines max per file
+- Many small files over few large files, 200-400 lines max per file
+
+### Testing
+
+- Write test after thinking how to implement.
+- Use TDD. Write test before implementation.
+- Coverage is not target. Never write for what's obcious.
+- Name test based on what they actually do, rather than their intended purpose.
