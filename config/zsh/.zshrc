@@ -151,6 +151,9 @@ if [ -d "$bun_path" ]; then
     source_if_exists "$HOME/.bun/_bun"
 fi
 
+# Vite plus
+. "/Users/hidehiro.toyoshima/.config/vite-plus/env"
+
 # rustup
 add_path_if_exists "$HOME/.cargo/bin"
 
