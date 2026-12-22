@@ -228,6 +228,9 @@ fi
 # Claude
 alias claude="claude --append-system-prompt-file ~/.claude/system-prompt.txt"
 
+# Git
+alias git="LC_ALL=C git"
+
 #################
 ### FUNCTIONS ###
 #################
