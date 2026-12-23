@@ -191,6 +191,9 @@ if [ -d "$java_path" ]; then
     export PATH="$JAVA_HOME/bin:$PATH"
 fi
 
+# Vite+
+source_if_exists "/home/ts7m/.config/vite-plus/env"
+
 # clip.exe
 if [ -f "/mnt/c/Windows/System32/clip.exe" ]; then
     alias "clip.exe"="iconv -t sjis | /mnt/c/Windows/System32/clip.exe"
@@ -264,4 +267,5 @@ source "$XDG_DATA_HOME/powerlevel10k/.p10k.zsh"
 if [ -x "$(command -v mise)" ]; then
   eval "$(mise activate zsh)"
 fi
+
 
