@@ -17,6 +17,7 @@ end
 
 ---@type vim.lsp.Config
 return {
+    workspace_required = true,
     init_options = {
         hostInfo = "neovim",
         tsserver = {
@@ -40,19 +41,7 @@ return {
             },
         },
     },
-    cmd = function (dispatchers, config)
-        local cmd = "tsrs"
-        if (config or {}).root_dir then
-            local bin = find_node_package(config.root_dir, ".bin")
-            if bin ~= nil then
-                local local_cmd = vim.fs.joinpath(bin, cmd)
-                if vim.fn.executable(local_cmd) == 1 then
-                    cmd = local_cmd
-                end
-            end
-        end
-        return vim.lsp.rpc.start({ cmd, "--lsp", "--stdio" }, dispatchers)
-    end,
+    cmd = { "tsrs", "--lsp", "--stdio" },
     filetypes = {
         "javascript",
         "javascriptreact",
